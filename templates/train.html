@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Training Logs</title>
+    <style>
+        body { background: #1b0000; color: #fff; font-family: monospace; padding: 20px; }
+        pre { background: #000; padding: 20px; border-radius: 8px; height: 80vh; overflow-y: scroll; }
+        h1 { text-align: center; color: #ffcccb; }
+    </style>
+</head>
+<body>
+    <h1>Training Wine Quality Model</h1>
+    <pre id="logs">Starting training...\n</pre>
+
+    <script>
+        const logs = document.getElementById("logs");
+        const evtSource = new EventSource("/train_logs");
+
+        evtSource.onmessage = function(event) {
+            logs.textContent += event.data + "\n";
+            logs.scrollTop = logs.scrollHeight; // auto scroll
+        };
+
+        evtSource.onerror = function() {
+            logs.textContent += "\n[Error: Connection closed]";
+            evtSource.close();
+        };
+    </script>
+</body>
+</html>

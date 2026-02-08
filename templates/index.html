@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Wine Quality Prediction</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1b0000, #4b0000);
+            color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 520px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #b11226;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #d01830;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .hero-image img {
+            width: 420px;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+
+        /* SECTION */
+        .section {
+            display: none;
+            padding: 80px 0;
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .submit-btn {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .result-box {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .result-box h1 {
+            font-size: 3rem;
+            color: #ffcccb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Wine Quality Prediction</h1>
+            <p>
+                A machine learning system that predicts wine quality using
+                physicochemical properties. Train the model or predict quality
+                using real-time inputs.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showSection('train')">Train Model</button>
+                <button class="btn btn-secondary" onclick="showSection('predict')">Predict Quality</button>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/wine-glass.jpg') }}" alt="Wine Glass">
+
+        </div>
+    </section>
+
+    <!-- TRAIN SECTION -->
+    <section class="section" id="train">
+        <h2>Train Wine Quality Model</h2>
+        <form action="/train" method="POST" style="text-align:center;">
+            <p style="margin-bottom:30px; opacity:0.8;">
+                Train the machine learning model using the prepared dataset.
+            </p>
+            <button type="submit" class="btn btn-primary">Start Training</button>
+        </form>
+    </section>
+
+    <!-- PREDICT SECTION -->
+    <section class="section" id="predict">
+        <h2>Predict Wine Quality</h2>
+
+        <form action="/predict" method="POST">
+            <div class="form-grid">
+
+                <div class="form-group"><label>Fixed Acidity</label><input name="fixed_acidity" type="text" step="any" required></div>
+                <div class="form-group"><label>Volatile Acidity</label><input name="volatile_acidity" type="text" step="any" required></div>
+                <div class="form-group"><label>Citric Acid</label><input name="citric_acid" type="text" step="any" required></div>
+                <div class="form-group"><label>Residual Sugar</label><input name="residual_sugar" type="text" step="any" required></div>
+                <div class="form-group"><label>Chlorides</label><input name="chlorides" type="text" step="any" required></div>
+                <div class="form-group"><label>Free Sulfur Dioxide</label><input name="free_sulfur_dioxide" type="text" step="any" required></div>
+                <div class="form-group"><label>Total Sulfur Dioxide</label><input name="total_sulfur_dioxide" type="text" step="any" required></div>
+                <div class="form-group"><label>Density</label><input name="density" type="text" step="any" required></div>
+                <div class="form-group"><label>pH</label><input name="ph" type="text" step="any" required></div>
+                <div class="form-group"><label>Sulphates</label><input name="sulphates" type="text" step="any" required></div>
+                <div class="form-group"><label>Alcohol</label><input name="alcohol" type="text" step="any" required></div>
+
+            </div>
+
+            <div class="submit-btn">
+                <button type="submit" class="btn btn-primary">Predict Quality</button>
+            </div>
+        </form>
+
+        {% if prediction is not none %}
+        <div class="result-box">
+            <h2>Predicted Wine Quality</h2>
+            <h1>{{ prediction }}</h1>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <p style="color:red; text-align:center;">{{ error }}</p>
+        {% endif %}
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Wine Quality ML System
+</footer>
+
+<script>
+    function showSection(sectionId) {
+        document.getElementById("home").style.display = "none";
+        document.getElementById("train").style.display = "none";
+        document.getElementById("predict").style.display = "none";
+        document.getElementById(sectionId).style.display = "block";
+    }
+
+    {% if show_predict %}
+        showSection("predict");
+    {% endif %}
+</script>
+
+
+</body>
+</html>
